@@ -1,0 +1,155 @@
+
+//SeatingSystem()
+//{
+//    Block* block = nullptr;
+//    char blockIDs[3] = { 'A', 'B', 'C' };
+//
+//    for (int i = 0; i < 3; i++)
+//    {
+//        Block* newBlock = new Block();
+//        newBlock->blockID = blockIDs[i];
+//
+//        if (firstBlock == nullptr)
+//        {
+//            firstBlock = newBlock;
+//        }
+//        else
+//        {
+//            block->next = newBlock;
+//            newBlock->prev = block;
+//        }
+//        block = newBlock;
+//
+//        Floor* floor = nullptr;
+//        Floor* prevFloor = nullptr;
+//
+//        for (int j = 0; j < 3; j++)
+//        {
+//            Floor* newFloor = new Floor();
+//            if (block->firstFloor == nullptr)
+//            {
+//                block->firstFloor = newFloor;
+//            }
+//            if (floor)
+//            {
+//                floor->next = newFloor;
+//                newFloor->prev = floor;
+//            }
+//
+//            // Create all rooms in this floor
+//            Room* room = nullptr;
+//            for (int k = 0; k < 10; k++)
+//            {
+//                Room* newRoom = new Room();
+//                newRoom->blockID = blockIDs[i];
+//                newRoom->floorNo = j + 1;
+//                newRoom->roomNo = k + 1;
+//
+//                if (newFloor->firstRoom == nullptr)
+//                {
+//                    newFloor->firstRoom = newRoom;
+//                }
+//                if (room)
+//                {
+//                    room->next = newRoom;
+//                    newRoom->prev = room;
+//                }
+//                room = newRoom;
+//
+//                createSeats(newRoom);
+//            }
+//
+//            // Now link this floor to the one below it
+//            if (prevFloor)
+//                linkSeatsAcrossFloors(newFloor, prevFloor);
+//
+//            prevFloor = newFloor;
+//            floor = newFloor;
+//        }
+//    }
+//}
+//void createSeats(Room* room)
+//{
+//    Seat* prevRowHead = nullptr;            // first seat of the previous row
+//    Seat* currentRowHead = nullptr;         // first seat of current row
+//    Seat* prevSeat = nullptr;               // prev seat to link the current seat with
+//
+//    for (int i = 0; i < 4; i++)
+//    {
+//        prevSeat = nullptr;
+//        currentRowHead = nullptr;
+//
+//        for (int j = 0; j < 4; j++)
+//        {
+//            Seat* newSeat = new Seat();
+//            newSeat->row = i;
+//            newSeat->col = j;
+//
+//            // link the new seat with previous one (left and right)
+//            if (prevSeat)
+//            {
+//                prevSeat->right = newSeat;
+//                newSeat->left = prevSeat;
+//            }
+//            else                            // first seat in the current row
+//            {
+//                currentRowHead = newSeat;
+//            }
+//
+//            // link seat above and below each other
+//            if (prevRowHead)
+//            {
+//                Seat* aboveSeat = prevRowHead;
+//
+//                for (int step = 0; step < j; step++) aboveSeat = aboveSeat->right;
+//
+//                newSeat->back = aboveSeat;
+//                aboveSeat->front = newSeat;
+//            }
+//
+//            prevSeat = newSeat;
+//        }
+//
+//        // save the current row as prev one for linking
+//        prevRowHead = currentRowHead;
+//
+//        if (i == 0) room->firstSeat = currentRowHead; // first seat of the room
+//    }
+//}
+//
+//void linkSeatsAcrossFloors(Floor* currFloor, Floor* prevFloor)
+//{
+//    if (!currFloor || !prevFloor) return;
+//
+//    Room* currRoom = currFloor->firstRoom;
+//    Room* belowRoom = prevFloor->firstRoom;
+//
+//    while (currRoom && belowRoom)
+//    {
+//        Seat* rowCurr = currRoom->firstSeat;
+//        Seat* rowBelow = belowRoom->firstSeat;
+//
+//        for (int r = 0; r < 4; r++)
+//        {
+//            Seat* seatCurr = rowCurr;
+//            Seat* seatBelow = rowBelow;
+//
+//            for (int c = 0; c < 4; c++)
+//            {
+//                // link seats up adn down
+//                seatCurr->down = seatBelow;
+//                seatBelow->up = seatCurr;
+//
+//                seatCurr = seatCurr->right;     // move along the row
+//                seatBelow = seatBelow->right;
+//            }
+//
+//            // move to next row
+//            if (rowCurr) rowCurr = rowCurr->front;
+//            if (rowBelow) rowBelow = rowBelow->front;
+//        }
+//
+//        currRoom = currRoom->next;
+//        belowRoom = belowRoom->next;
+//    }
+//}
