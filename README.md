@@ -60,7 +60,7 @@ Built from scratch with modular code and a complete game loop — great for play
 ## 🗂️ Project Structure
 
 ```
-TetrisGame/
+ClassicTetris/
 ├── Tetris/
 │   ├── Source.cpp          # Main game loop
 │   ├── Grid.h              # Manages game field and Tetromino placement
@@ -73,7 +73,6 @@ TetrisGame/
 │   ├── Tetris Logo.png     # Main menu title
 │   ├── Tetris Title.png    # In-game title bar
 │   └── scores.txt          # Saved highscores
-├── Tetris.sln              # Visual Studio solution (optional)
 ├── README.md               # This file
 └── .gitignore              # VS build exclusions
 ```
