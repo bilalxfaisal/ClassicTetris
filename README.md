@@ -57,6 +57,14 @@ Built from scratch with modular code and a complete game loop — great for play
 
 ---
 
+##  📽️ Gameplay Demo
+
+Click the link below to watch the gameplay !
+
+https://youtu.be/SsbHdA7_kBs
+
+---
+
 ## 🗂️ Project Structure
 
 ```
@@ -110,14 +118,6 @@ ClassicTetris/
 4. Build the project (Debug or Release)
 
 5. Play and enjoy!
-
----
-
-##  📽️ Gameplay Demo
-
-Click the link below to watch the gameplay !
-
-https://youtu.be/SsbHdA7_kBs
 
 ---
 
